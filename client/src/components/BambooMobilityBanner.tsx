@@ -98,10 +98,10 @@ export const BambooMobilityBanner: React.FC = () => {
       {/* Subtle background glow effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container max-w-4xl mx-auto px-2 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col items-center gap-6">
-          {/* 1. Embedded LinkedIn Video - Full-screen 9:16 Portrait Fit */}
-          <div className="w-full flex justify-center">
+      <div className="container max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          {/* 1. Embedded LinkedIn Video - Left on desktop, Top on mobile */}
+          <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full sm:w-auto sm:h-[78vh] sm:max-h-[720px] aspect-[9/16] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl">
               <iframe
                 src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7523341935122554880?compact=1"
@@ -112,8 +112,8 @@ export const BambooMobilityBanner: React.FC = () => {
             </div>
           </div>
 
-          {/* 2. Compact CTA Card -> Expands Inline Form on One Click */}
-          <div className="w-full">
+          {/* 2. Compact CTA Card -> Expands Inline Form on One Click - Right on desktop, Below on mobile */}
+          <div className="lg:col-span-7 w-full">
             <div className="rounded-2xl border border-neutral-800/90 bg-neutral-900/85 p-5 sm:p-7 backdrop-blur-xl shadow-xl transition-all duration-300">
               {!isFormOpen && !isSubmitted ? (
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
