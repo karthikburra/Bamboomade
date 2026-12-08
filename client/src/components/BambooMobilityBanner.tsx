@@ -261,7 +261,7 @@ export const BambooMobilityBanner: React.FC = () => {
                           required
                           value={formData.name}
                           onChange={handleInputChange}
-                          placeholder="e.g. Rahul Sharma"
+                          placeholder="Enter your full name"
                           className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                         />
                       </div>
@@ -276,7 +276,7 @@ export const BambooMobilityBanner: React.FC = () => {
                           required
                           value={formData.email}
                           onChange={handleInputChange}
-                          placeholder="you@example.com"
+                          placeholder="Enter your email"
                           className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                         />
                       </div>
@@ -295,7 +295,7 @@ export const BambooMobilityBanner: React.FC = () => {
                           required
                           value={formData.phone}
                           onChange={handleInputChange}
-                          placeholder="+91 98765 43210"
+                          placeholder="Enter your phone / WhatsApp number"
                           className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                         />
                       </div>
@@ -310,7 +310,7 @@ export const BambooMobilityBanner: React.FC = () => {
                           required
                           value={formData.city}
                           onChange={handleInputChange}
-                          placeholder="e.g. Hyderabad / Bangalore"
+                          placeholder="Enter your city"
                           className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                         />
                       </div>
@@ -327,7 +327,7 @@ export const BambooMobilityBanner: React.FC = () => {
                         required
                         value={formData.occupation}
                         onChange={handleInputChange}
-                        placeholder="e.g. Architect, Student, Software Engineer, Business Owner"
+                        placeholder="Enter your occupation"
                         className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                       />
                     </div>
@@ -346,7 +346,7 @@ export const BambooMobilityBanner: React.FC = () => {
                           required
                           value={formData.age}
                           onChange={handleInputChange}
-                          placeholder="e.g. 26"
+                          placeholder="Enter your age"
                           className="w-full h-9 sm:h-10 px-3 rounded-lg bg-neutral-950 border border-neutral-800 text-white placeholder-neutral-500 text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
                         />
                       </div>
