@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink, ShieldCheck, ArrowRight, Eye, Zap, Bike, Leaf, Coffee, Lock } from "lucide-react";
+import { ExternalLink, ArrowRight, Zap, Bike, Leaf, Coffee, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const BambooMobilityBanner: React.FC = () => {
@@ -13,29 +13,14 @@ export const BambooMobilityBanner: React.FC = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* The Banner Image Container - Directly at Top */}
-        <div
-          onClick={openTestRideModal}
-          className="group relative cursor-pointer overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl transition-all duration-300 hover:border-emerald-500/50 hover:shadow-emerald-950/40"
-        >
-          <img
-            src="/images/bamboo-mobility-banner.jpg"
-            srcSet="/images/bamboo-mobility-banner-mobile.jpg 800w, /images/bamboo-mobility-banner.jpg 1024w"
-            sizes="(max-width: 640px) 100vw, 1024px"
-            alt="E Bamboo Bike - Ride Connect Explore - Launching Soon"
-            width={1024}
-            height={385}
-            className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.01]"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
+        {/* Embedded LinkedIn Video - Directly at Top */}
+        <div className="relative overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl">
+          <iframe
+            src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7523341935122554880?compact=1"
+            className="w-full h-[360px] sm:h-[440px] md:h-[500px] border-0 block"
+            allowFullScreen
+            title="Embedded post"
           />
-          {/* Subtle hover overlay hint */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 sm:p-6">
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/20">
-              <Eye className="h-4 w-4 text-amber-300" /> Click to view details & enroll for an exclusive test ride
-            </span>
-          </div>
         </div>
 
         {/* Action & CTA Card */}
