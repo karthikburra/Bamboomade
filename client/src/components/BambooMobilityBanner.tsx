@@ -34,6 +34,7 @@ const INITIAL_FORM_DATA: TestRideFormData = {
 };
 
 export const BambooMobilityBanner: React.FC = () => {
+  const [isFormOpen, setIsFormOpen] = useState(false);
   const [formData, setFormData] = useState<TestRideFormData>(INITIAL_FORM_DATA);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -97,11 +98,11 @@ export const BambooMobilityBanner: React.FC = () => {
       {/* Subtle background glow effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          {/* Left Column: Embedded LinkedIn Video - Full-screen 9:16 Portrait Fit */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full sm:w-auto sm:h-[82vh] sm:max-h-[760px] aspect-[9/16] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl">
+      <div className="container max-w-4xl mx-auto px-2 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col items-center gap-6">
+          {/* 1. Embedded LinkedIn Video - Full-screen 9:16 Portrait Fit */}
+          <div className="w-full flex justify-center">
+            <div className="relative w-full sm:w-auto sm:h-[78vh] sm:max-h-[720px] aspect-[9/16] overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 shadow-2xl">
               <iframe
                 src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7523341935122554880?compact=1"
                 className="w-full h-full border-0 block"
@@ -111,32 +112,67 @@ export const BambooMobilityBanner: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Inline Test Ride Enrollment Form */}
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-neutral-800/90 bg-neutral-900/85 p-4 sm:p-7 backdrop-blur-xl shadow-xl">
-              {/* Feature Highlights Row */}
-              <div className="grid grid-cols-3 gap-2 w-full text-xs mb-5">
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 rounded-lg bg-neutral-950/60 p-2 sm:p-2.5 border border-neutral-800 text-center sm:text-left">
-                  <Leaf className="h-4 w-4 text-emerald-400 shrink-0" />
-                  <span className="text-[10px] sm:text-xs font-semibold text-neutral-200">
-                    Bamboo Frame
-                  </span>
-                </div>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 rounded-lg bg-neutral-950/60 p-2 sm:p-2.5 border border-neutral-800 text-center sm:text-left">
-                  <PackageOpen className="h-4 w-4 text-sky-400 shrink-0" />
-                  <span className="text-[10px] sm:text-xs font-semibold text-neutral-200">
-                    Compact Design
-                  </span>
-                </div>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 rounded-lg bg-neutral-950/60 p-2 sm:p-2.5 border border-neutral-800 text-center sm:text-left">
-                  <Zap className="h-4 w-4 text-amber-400 shrink-0" />
-                  <span className="text-[10px] sm:text-xs font-semibold text-neutral-200">
-                    Electric Mobility
-                  </span>
-                </div>
-              </div>
+          {/* 2. Compact CTA Card -> Expands Inline Form on One Click */}
+          <div className="w-full">
+            <div className="rounded-2xl border border-neutral-800/90 bg-neutral-900/85 p-5 sm:p-7 backdrop-blur-xl shadow-xl transition-all duration-300">
+              {!isFormOpen && !isSubmitted ? (
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+                  <div className="space-y-2.5 max-w-xl">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-300">
+                      <Sparkles className="h-3 w-3 text-amber-400" />
+                      Limited Test Ride Slots
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white">
+                      Experience the E Bamboo Bike
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                      Be the first to test ride our compact bamboo frame electric bike. Fill the quick interest form to reserve your slot.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-neutral-400">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/70 border border-neutral-800/80 px-2.5 py-1 text-[11px]">
+                        <Leaf className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                        Bamboo Frame
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/70 border border-neutral-800/80 px-2.5 py-1 text-[11px]">
+                        <PackageOpen className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+                        Compact Design
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950/70 border border-neutral-800/80 px-2.5 py-1 text-[11px]">
+                        <Zap className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                        Electric Mobility
+                      </span>
+                    </div>
+                  </div>
 
-              {isSubmitted ? (
+                  <div className="w-full md:w-auto md:min-w-[240px] shrink-0 space-y-2 text-center">
+                    <Button
+                      type="button"
+                      onClick={() => setIsFormOpen(true)}
+                      className="w-full h-11 sm:h-12 text-sm sm:text-base font-semibold bg-gradient-to-r from-emerald-500 via-green-600 to-amber-600 hover:from-emerald-600 hover:to-amber-700 text-white shadow-lg shadow-emerald-950/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 rounded-xl"
+                    >
+                      <span>Enroll for Test Ride</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                    <div className="pt-1">
+                      <a
+                        href="https://razorpay.com/payment-button/pl_TjhR7PGDDKFDIH/view"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-amber-300 transition-colors group"
+                      >
+                        <Coffee className="h-3.5 w-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
+                        <span>
+                          Support our mission:{" "}
+                          <span className="underline underline-offset-2">
+                            Pay for coffee
+                          </span>
+                        </span>
+                        <ExternalLink className="h-3 w-3 opacity-60" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ) : isSubmitted ? (
                 <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/30 p-6 sm:p-8 text-center space-y-4">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                     <CheckCircle2 className="h-8 w-8" />
@@ -181,18 +217,29 @@ export const BambooMobilityBanner: React.FC = () => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-300 mb-1.5">
-                      <Sparkles className="h-3 w-3 text-amber-400" />
-                      Limited Test Ride Slots
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/70 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold text-emerald-300 mb-1.5">
+                        <Sparkles className="h-3 w-3 text-amber-400" />
+                        Limited Test Ride Slots
+                      </div>
+                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                        Enroll for E Bamboo Bike Test Ride
+                      </h2>
+                      <p className="text-xs sm:text-sm text-neutral-300 mt-1">
+                        Share your details to show interest and be among the first to
+                        experience our sustainable electric micro-mobility bike.
+                      </p>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                      Enroll for E Bamboo Bike Test Ride
-                    </h2>
-                    <p className="text-xs sm:text-sm text-neutral-300 mt-1">
-                      Share your details to show interest and be among the first to
-                      experience our sustainable electric micro-mobility bike.
-                    </p>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsFormOpen(false)}
+                      className="text-xs text-neutral-400 hover:text-white shrink-0"
+                    >
+                      Hide
+                    </Button>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-3">
