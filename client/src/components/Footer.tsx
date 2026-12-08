@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { SiMedium } from "react-icons/si";
 import { cn } from "@/lib/utils";
-import logoImage from "@assets/BambooMade-logo-darkmode.png";
+import logoImage from "@assets/BambooMade-logo-transparent.png";
 
 interface FooterProps {
   className?: string;

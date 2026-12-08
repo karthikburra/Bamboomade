@@ -35,7 +35,7 @@ import {
   UserCircle, LogOut, Settings, Edit, ClipboardList, Loader2, Clock, 
   Globe, LayoutDashboard, CreditCard, BookOpen, MessageSquare, Moon, Sun, Info, Bike
 } from "lucide-react";
-import darkLogoImage from "@assets/BambooMade-logo-darkmode.png";
+import lightLogoImage from "@assets/BambooMade-logo-transparent.png";
 
 // Custom component for Free Trial badge
 const FreeTrialBadge = ({ className = "" }: { className?: string }) => {
@@ -192,8 +192,8 @@ const Navbar: React.FC = () => {
   const isMobile = useMobile();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   
-  // Always use dark logo since we're only using dark mode
-  const logoImage = darkLogoImage;
+  // Use light logo to match the light-shaded top navbar
+  const logoImage = lightLogoImage;
   
   const { data: user } = useQuery<{
     id: number;
@@ -234,7 +234,7 @@ const Navbar: React.FC = () => {
   const isActive = (path: string) => location === path;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-green-900/10 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90 shadow-sm">
       <div className="container flex h-14 sm:h-16 md:h-18 lg:h-20 max-w-screen-xl items-center px-2 sm:px-4 md:px-6 lg:px-8">
         <div className="mr-2 sm:mr-4 md:mr-6 lg:mr-8 flex">
           <ScrollLink href="/" className="flex items-center">
@@ -252,10 +252,10 @@ const Navbar: React.FC = () => {
               <ScrollLink
                 key={`${link.href}-${link.label}`}
                 href={link.href}
-                className={`transition-colors hover:text-green-300 py-1 ${
+                className={`transition-colors hover:text-green-600 py-1 ${
                   isActive(link.href)
-                    ? "text-green-300 font-semibold"
-                    : "text-green-400"
+                    ? "text-green-900 font-semibold"
+                    : "text-green-800"
                 }`}
               >
                 <span className="relative whitespace-nowrap">
@@ -279,10 +279,10 @@ const Navbar: React.FC = () => {
               <ScrollLink
                 key={`${link.href}-${link.label}`}
                 href={link.href}
-                className={`transition-colors hover:text-green-300 py-1 ${
+                className={`transition-colors hover:text-green-600 py-1 ${
                   isActive(link.href)
-                    ? "text-green-300 font-semibold"
-                    : "text-green-400"
+                    ? "text-green-900 font-semibold"
+                    : "text-green-800"
                 }`}
               >
                 <span className="relative whitespace-nowrap flex items-center">
@@ -312,7 +312,7 @@ const Navbar: React.FC = () => {
           {user && !isMobile && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="relative flex items-center gap-2 h-9 rounded-full px-2 text-sm text-green-300 hover:bg-green-700/20">
+                <Button variant="ghost" size="sm" className="relative flex items-center gap-2 h-9 rounded-full px-2 text-sm text-green-800 hover:bg-green-100/80">
                   <Avatar className="h-8 w-8 border border-green-700">
                     <AvatarImage 
                       src={user.profileImageUrl ? `/uploads/${user.profileImageUrl.split('/').pop()}` : undefined}
